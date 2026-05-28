@@ -1,0 +1,32 @@
+name: CatFact API - Postman Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  run-api-tests:
+    name: Run Postman Collection with Newman
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      - name: Install Newman
+        run: npm install -g newman
+
+      - name: Run CatFact API Tests
+        run: |
+          newman run postman/collection.json \
+            --env-var "baseUrl=https://catfact.ninja" \
+            --env-var "maxLength=50" \
+            --reporters cli \
+            --reporter-cli-no-banner

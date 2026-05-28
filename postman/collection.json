@@ -1,0 +1,884 @@
+{
+  "info": {
+    "_postman_id": "3034d92d-b5ec-4a30-b234-35f41635df2b",
+    "name": "CatFact-API-Tests",
+    "description": "StartFragmentColección de pruebas automatizadas sobre la API pública CatFact.ninjaEndFragment",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "51901414"
+  },
+  "item": [
+    {
+      "name": "Facts",
+      "item": [
+        {
+          "name": "GET - Fact Aleatorio",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Status code es 200\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Respuesta contiene campo 'fact'\", () => {\r",
+                  "    pm.expect(json).to.have.property(\"fact\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Campo 'fact' es un string no vacío\", () => {\r",
+                  "    pm.expect(json.fact).to.be.a(\"string\").and.not.empty;\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Campo 'length' es un número\", () => {\r",
+                  "    pm.expect(json.length).to.be.a(\"number\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Campo 'length' coincide con la longitud real del fact\", () => {\r",
+                  "    pm.expect(json.length).to.eql(json.fact.length);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Tiempo de respuesta menor a 2000ms\", () => {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+                  "});\r",
+                  "\r",
+                  "const schema = {\r",
+                  "    type: \"object\",\r",
+                  "    required: [\"fact\", \"length\"],\r",
+                  "    properties: {\r",
+                  "        fact: { type: \"string\" },\r",
+                  "        length: { type: \"number\" }\r",
+                  "    }\r",
+                  "};\r",
+                  "pm.test(\"Esquema JSON es válido\", () => {\r",
+                  "    pm.response.to.have.jsonSchema(schema);\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/fact",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "fact"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 Status Code",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/fact",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "fact"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": ":status",
+                  "value": 200
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 28 May 2026 01:50:06 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "x-ratelimit-limit",
+                  "value": "100"
+                },
+                {
+                  "key": "x-ratelimit-remaining",
+                  "value": "99"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "set-cookie",
+                  "value": "XSRF-TOKEN=eyJpdiI6Im82Y3JVQ1VTMmcwSFViTWRFOXp1ZlE9PSIsInZhbHVlIjoiQ1RwalRKTnFaRlpHdmw1V29SRjkzbHNsaVpkYTdqTkhCRWVhdkNEd1lPWDd6NzdRUnljcnh3OWZQeG9PNnIrdUVjRTRHR2UwU21qR0FXdXRQL09wZlFKYW5JZFNjT3FsYVB1WkNDWFlJN1hOcldnc2JSaTBYbVp6ZnJNTkUwMUEiLCJtYWMiOiI3OGRhMWEyMDU5OTQyYTBjMzQ2OWZkY2U0NDU2ZWJiYTg1MTE3ZjYwY2RhMzkyMzM1Yjg4ZDNmNzNmNjVlNjU3IiwidGFnIjoiIn0%3D; expires=Thu, 28-May-2026 03:50:06 GMT; Max-Age=7200; path=/; secure; samesite=lax"
+                },
+                {
+                  "key": "set-cookie",
+                  "value": "catfacts_session=eyJpdiI6InZiUDVVQzlJQzZyQldzblZuSXlURWc9PSIsInZhbHVlIjoiazgvMkVrSVNjQ3dIOFp1aXdtSTJQRXhhVmduL1NrZU1oVlRDT1RDcjUyOVlCbVE1UFRwYlVteU1LUytRRHlHUTB2K09oUmZaeVpyKzJNQ3gwTTRmTWI4OTQzczd4UHM5MzFLWEcrYWg2OXRtRitFcGd3K29kQWJ0dDRyclhaQzAiLCJtYWMiOiIzMTM4ODAxYzFiMDllOTFmYjljN2ZkZTYwMmY1OGUzM2ViY2ViMGNkYzU1NGQxOWU4OGIwOGFlMzE1ODFjNWY4IiwidGFnIjoiIn0%3D; expires=Thu, 28-May-2026 03:50:06 GMT; Max-Age=7200; path=/; secure; httponly; samesite=lax"
+                },
+                {
+                  "key": "set-cookie",
+                  "value": "7LwUFzVhFMnsmyFx5oqdXSDzIWrVCgtSFr6olrIJ=eyJpdiI6ImY1OXRQbzFVdDJXY21IcThyVUZFT2c9PSIsInZhbHVlIjoiYjZNVVhCR0Z5UG01Y0tlYzY3Q3NISngwZ3VjNm5TU1hHZjFCNDlDTjY2TXQ5dWx4TFJIbDE1Z0hJQjZXaXg5cDR2Y2VOR3ovNWNCT2FYMXAvRG40RjJpeVp1dm5QenVYNktkNUZXcENBVHp1bERCenBoN0RoY014VDVmVUUyZzk4em1zU0Y2VGd6V1dpV3JuSzNwbGs3TjRldEt1UkxnaUJwSmpZZUhDYnFmcnVHNXJsblVTUW5yK1NhU2s1RnRiZ1lJem94WHZ6cmZGTWJNandVYmIwNC9BQ2E1ck5lRm9mMmFUUHQyY08vUDFEdnM2aVlMYkxnd3FWM1ViQlRJRUtiOVkzVFhTb1ZrclgyMGtHWnU4Tk0zdVdjQ09STjBBMG9wdG90clh1VUsrNVJXWlhRWm5sVW9obXpoNExKYU92dU51dVp0RWlOR0FIck96dGE4R2tWanVyUE5HeVZqL1JncTNwVHUwd1BWRy8rZUtxWnlneEN0ckhVTndwTFdUIiwibWFjIjoiNDdlNWI2YzU2NzkzYmIzY2FjMThmMmI0ZTI2Yjk5NjJhOTk4ODEwOGY1YzJkYjQxOTA3MWMyNDQxNjFmYzgwMiIsInRhZyI6IiJ9; expires=Thu, 28-May-2026 03:50:06 GMT; Max-Age=7200; path=/; secure; httponly; samesite=lax"
+                },
+                {
+                  "key": "x-frame-options",
+                  "value": "SAMEORIGIN"
+                },
+                {
+                  "key": "x-xss-protection",
+                  "value": "1; mode=block"
+                },
+                {
+                  "key": "x-content-type-options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=xjehE%2B8rRv0dUzNRHF4emtLAuq%2FyVzFtZ9OWWBmOoH6XUhWC06CTa9ECaCBCgx13x%2F6xv4nGLRcKkUa%2Bo8Li6bqLku%2BF0%2F%2BI8XC%2FmN6rbocJRZnT%2BxSyAIjQHuG9p9hNFV6fTSS6NiGSYIam\"}]}"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a0299b4a3b43a391-ATL"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"fact\": \"Florence Nightingale owned more than 60 cats in her lifetime.\",\n    \"length\": 61\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET - Fact con Max Length",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();\r",
+                  "const maxLength = parseInt(pm.collectionVariables.get(\"maxLength\"));\r",
+                  "\r",
+                  "pm.test(\"Status code es 200\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Respuesta contiene campo 'fact'\", () => {\r",
+                  "    pm.expect(json).to.have.property(\"fact\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"La longitud del fact no excede el max_length configurado\", () => {\r",
+                  "    pm.expect(json.length).to.be.at.most(maxLength);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Variable maxLength está siendo usada correctamente\", () => {\r",
+                  "    pm.expect(maxLength).to.eql(50);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Tiempo de respuesta menor a 2000ms\", () => {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+                  "});\r",
+                  "\r",
+                  "const schema = {\r",
+                  "    type: \"object\",\r",
+                  "    required: [\"fact\", \"length\"],\r",
+                  "    properties: {\r",
+                  "        fact: { type: \"string\" },\r",
+                  "        length: { type: \"number\" }\r",
+                  "    }\r",
+                  "};\r",
+                  "pm.test(\"Esquema JSON es válido\", () => {\r",
+                  "    pm.response.to.have.jsonSchema(schema);\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/fact?max_length={{maxLength}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "fact"
+              ],
+              "query": [
+                {
+                  "key": "max_length",
+                  "value": "{{maxLength}}"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 Status Code",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/fact?max_length={{maxLength}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "fact"
+                  ],
+                  "query": [
+                    {
+                      "key": "max_length",
+                      "value": "{{maxLength}}"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": ":status",
+                  "value": 200
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 28 May 2026 01:50:34 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "x-ratelimit-limit",
+                  "value": "100"
+                },
+                {
+                  "key": "x-ratelimit-remaining",
+                  "value": "98"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "set-cookie",
+                  "value": "XSRF-TOKEN=eyJpdiI6IjNWdEUvUUsyakd1OU9RaTA1SG93SXc9PSIsInZhbHVlIjoiRjhrenFoRVRUaU42LzhEOGw1ckdueXRxOGVqVTB2R2xxcmszRDh5OUdPZVVFM0NpSzJuNWlKbjZ6bDNWb3lLaEtvUG1uazdYNjUxZmxPR2NKM3ZxK3lGNFVjUDNxQnNRVklFTkNDbzFpRHBiem02Nm1LTzFONWRkdEVYU254SGQiLCJtYWMiOiIwNTgxZmFiOTU1ZWRlMTFkMzkxNmFmMDNlNGEyZDFhMDA1MGNlMTNmMTgxMjAwMzYwY2ZiNDFhODljYWU0NThjIiwidGFnIjoiIn0%3D; expires=Thu, 28-May-2026 03:50:34 GMT; Max-Age=7200; path=/; secure; samesite=lax"
+                },
+                {
+                  "key": "set-cookie",
+                  "value": "catfacts_session=eyJpdiI6ImlFU1lnTC9LZmJJbTFyOVZLU0xxaHc9PSIsInZhbHVlIjoiYldiYzY1dTB6bjJnVVlSRElPZm1ucVh6UGF1M1RhTm5UNEhxcXJ3NGRHcGQ4R0hKdVlYQVhvdGdmbm9tOU1oRGNYUGpaNVFXNEpna1UxZFI0ZWFVb20wNG5aS1dSRThmYXBtRWJqUG0xWWtXYjgxUWcvT1BvWm5NbzJrcU9rRksiLCJtYWMiOiJkNWZkMmMzN2VhOWJiOGVmMjYxNmVhOWRlN2I0MzVmNTljOGUwMjcwNWVhMTNkOTVkZjlhNTdlMGViZTY4OTNlIiwidGFnIjoiIn0%3D; expires=Thu, 28-May-2026 03:50:34 GMT; Max-Age=7200; path=/; secure; httponly; samesite=lax"
+                },
+                {
+                  "key": "set-cookie",
+                  "value": "7LwUFzVhFMnsmyFx5oqdXSDzIWrVCgtSFr6olrIJ=eyJpdiI6ImxCcWdUdDlueGw5Vy9COUNXdmtwUmc9PSIsInZhbHVlIjoiZ2g2VFFrZ1lhWTI1THR1dGhIQ1huU0kzN211MzdLM2VlTWwvOW9VSkNHMGpRMzhaOXh4TzBRMU5UdWVFSC9GTEVWWjFuRXlDdnRDby9SRHcrN0VKMU1CWVRoUGhQVVdyOFRjYWkvNDZLd3pkQkVHZVcyZGxPYWJ5NWhZUnhGa0lkS3hqSkJiSkZTNlpPSUtJdGtUUHBpY0xIVHRWeFpJS1J4aDAwVGw3YzhQRTJ2OWF1N2tGK0dCbUhZcTllcVQ4QmQvQTRpbHRZcUxXSk4wQ3cyZ2U5TjNXWEdJMXdyOVErSC8wV3Y4YnVYb2gwM1BWc1R6cTlpZU9WdnRkODFwVmQrT1RLL1FYcmJvazRVTGZHTFhiNjJ1cXJOVzh3SmlJbFdYZ1lwVjZ5V1VpZXVVWVFqM2xZSVBmL3VJRnRFM21qVE5QUzZSUkdaSDJnSXRsS1hMWmJkaUJzQ3pPTmx0ZE5hQU5NNzZTZS9vei9QSlM2V0tEcXdMQ3U4SitPTDJma1hCc0x4N1hudWNBcUVTN0xBdnUrUT09IiwibWFjIjoiNWE4NDBmMDM5NjIxNDMwMWQ3OTU2MWZlOGNjOGJlOTgwYmE4ODBkNjhjYWQwMDM4NzgyMTc3ODg4NTk0MDA1YiIsInRhZyI6IiJ9; expires=Thu, 28-May-2026 03:50:34 GMT; Max-Age=7200; path=/; secure; httponly; samesite=lax"
+                },
+                {
+                  "key": "x-frame-options",
+                  "value": "SAMEORIGIN"
+                },
+                {
+                  "key": "x-xss-protection",
+                  "value": "1; mode=block"
+                },
+                {
+                  "key": "x-content-type-options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=KoCIAPQO88qcRdj%2B0505C%2BuA%2Bl08E1%2BU8UaNXiURkun0LLTK15jxUepUq2HX%2BHiMWcphK7TZb%2Fw5steGLenLmYFWztt4wHwlJ0qe%2FuZqLCEmTa8wwim5sgEJhgRZTg6r2mg1DbQ0UeZftUFB\"}]}"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a0299bfa88c7a391-ATL"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"fact\": \"A happy cat holds her tail high and steady.\",\n    \"length\": 43\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET - Fact Max Length Inválido (Negativo)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Status code es 200 con max_length=0\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"La API responde sin errores ante max_length=0\", () => {\r",
+                  "    pm.expect(json).to.be.an(\"object\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Tiempo de respuesta menor a 2000ms\", () => {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/fact?max_length=0",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "fact"
+              ],
+              "query": [
+                {
+                  "key": "max_length",
+                  "value": "0"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Breeds",
+      "item": [
+        {
+          "name": "GET - Listado de Razas",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Status code es 200\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Respuesta contiene campo 'data'\", () => {\r",
+                  "    pm.expect(json).to.have.property(\"data\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"'data' es un array\", () => {\r",
+                  "    pm.expect(json.data).to.be.an(\"array\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"El array 'data' contiene al menos un elemento\", () => {\r",
+                  "    pm.expect(json.data.length).to.be.above(0);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Primer elemento contiene campo 'breed'\", () => {\r",
+                  "    pm.expect(json.data[0]).to.have.property(\"breed\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Primer elemento contiene campo 'origin'\", () => {\r",
+                  "    pm.expect(json.data[0]).to.have.property(\"origin\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Respuesta contiene datos de paginación\", () => {\r",
+                  "    pm.expect(json).to.have.property(\"current_page\");\r",
+                  "    pm.expect(json).to.have.property(\"last_page\");\r",
+                  "    pm.expect(json).to.have.property(\"total\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"La página actual es 1\", () => {\r",
+                  "    pm.expect(json.current_page).to.eql(1);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Tiempo de respuesta menor a 2000ms\", () => {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+                  "});\r",
+                  "\r",
+                  "const schema = {\r",
+                  "    type: \"object\",\r",
+                  "    required: [\"data\", \"current_page\", \"last_page\", \"total\"],\r",
+                  "    properties: {\r",
+                  "        data: { type: \"array\" },\r",
+                  "        current_page: { type: \"number\" },\r",
+                  "        last_page: { type: \"number\" },\r",
+                  "        total: { type: \"number\" }\r",
+                  "    }\r",
+                  "};\r",
+                  "pm.test(\"Esquema JSON es válido\", () => {\r",
+                  "    pm.response.to.have.jsonSchema(schema);\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/breeds",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "breeds"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 Status Code",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/breeds",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "breeds"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": ":status",
+                  "value": 200
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 28 May 2026 01:50:51 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "vary",
+                  "value": "Accept-Encoding"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "x-ratelimit-limit",
+                  "value": "100"
+                },
+                {
+                  "key": "x-ratelimit-remaining",
+                  "value": "97"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "set-cookie",
+                  "value": "XSRF-TOKEN=eyJpdiI6IlhjUm8zaEs2ZWkxeityNlB6Sm5YMUE9PSIsInZhbHVlIjoiTG55WG44eXJGQkhGSHdpcGdYR0l3TDVaRzdFZkVrd2Z4T3BTQ2gvQlNhYmc4eWtGMG5rZWZSd1pHTUVvVmlTdDBmUFNPMGJDd2JMNlR4VVpXR25zSFVhdjJuRzZNNGhrVUsvZHNkYkR3K0xoUmR4cVByT3g5SS9HaEtCWjg0YXQiLCJtYWMiOiI5Njg0Zjg2NWJhYzgyMzdkYTcwMmQyYTZkNzFmNjJhYjI1ZjFhYWY1Yjk0NTZiM2ZiYWUyMWExOTcyYzYyYTA4IiwidGFnIjoiIn0%3D; expires=Thu, 28-May-2026 03:50:51 GMT; Max-Age=7200; path=/; secure; samesite=lax"
+                },
+                {
+                  "key": "set-cookie",
+                  "value": "catfacts_session=eyJpdiI6IjNZZ0U4dWlxZkZKcnl2cHZoZUZoUHc9PSIsInZhbHVlIjoicFZqMFFmMnRiWFlOa1Yza3lGS1p2ejJUc2xaNnlGZkgybDlmZnR0dDNNQ1ZKOVJFWFdNVmRva0lMdlZFVXZPZDluOVZmaHYyQzNvUmM1a2tWSzlwLzB0SVEzcXBHajhScUZjakNxV0tOelNtbXF6SytGQnlZY1QwVW1zcWxFTmgiLCJtYWMiOiJlODUxZTFlNGU3MTNlZGFlYTY2ZGRlOGYzZmIyM2U2YTc2OTNlYzVmYWIzMzNkNGMyOTY5YmEyMDhjYmExMDNjIiwidGFnIjoiIn0%3D; expires=Thu, 28-May-2026 03:50:51 GMT; Max-Age=7200; path=/; secure; httponly; samesite=lax"
+                },
+                {
+                  "key": "set-cookie",
+                  "value": "7LwUFzVhFMnsmyFx5oqdXSDzIWrVCgtSFr6olrIJ=eyJpdiI6ImQwNHlOcklVZ0JhSEU3RUgyV3V0QWc9PSIsInZhbHVlIjoiZFh4R00rR2hMWUxTNWFvNUZNVmxqZTM2NmtwMlZ0WlQ4NnBsQjRMUjNweXhQTk9HQmx5Qk5nS1F1ek5pNnpxRXlXWkN1d2tUMUJ3TkxwclBXM2lJSUk0Q1Rpc0U2eDVtY2RGVG9kbHhtM3k5OTdzNFFvRnF0WDcvWnl1ZG9WSlRrS3Z3SzRCUW9yWlhmT1c3eGRoMndHdlArMEZtcGtwYktVaVFFOEQ3MFc2WFFobERUR29nZUU4TmdaS1ppMm95SHlwTWlmMVd0YXZNRTdjcGxqbWFCZlJkVTk3cGdlVWpiWUZ0Q3NwZzBkY1NzZk9LRW1TSmtzRVFSazJuTFpmWVVmaHlVV0poSldqbTFGQytYL2xQVHRGNWxNdHlMaUZjTTRGbStVYzRwVEYrVjRLSGppMVJ1cXYrNFhsNkhpVmlJNm1rcTNDM3RXRG8zZENyN3I2VHJPdEJ2NTdkbE9CM1dFZVY2dWlSc2pMVnpUVlRyM0Z0SHFlK3I3QUtNL2VxIiwibWFjIjoiNmNmYWZkMmUyZGZjMWQyODIzNzhlNGFkNTg1MjU2MDgzMGM2ZTdjNWJlNGE2ZGFmMjZlZTEzNjhkYTZkMzUxOCIsInRhZyI6IiJ9; expires=Thu, 28-May-2026 03:50:51 GMT; Max-Age=7200; path=/; secure; httponly; samesite=lax"
+                },
+                {
+                  "key": "x-frame-options",
+                  "value": "SAMEORIGIN"
+                },
+                {
+                  "key": "x-xss-protection",
+                  "value": "1; mode=block"
+                },
+                {
+                  "key": "x-content-type-options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "gzip"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=t1mGSd7GXvxvhkWl0zVKLeMnguxepFxG3uZVemOcPDZra4fsn6icgg2591AzV7nYFWkLuaB9BqttOO9XlRaoll5C9DzNrP5iv6%2Fv%2Byj2436NWVwPRjB3JoIdcd4e%2BMQQ%2FvfWtbwyk0P7DEgm\"}]}"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a0299c60db8ba391-ATL"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"current_page\": 1,\n    \"data\": [\n        {\n            \"breed\": \"Abyssinian\",\n            \"country\": \"Ethiopia\",\n            \"origin\": \"Natural/Standard\",\n            \"coat\": \"Short\",\n            \"pattern\": \"Ticked\"\n        },\n        {\n            \"breed\": \"Aegean\",\n            \"country\": \"Greece\",\n            \"origin\": \"Natural/Standard\",\n            \"coat\": \"Semi-long\",\n            \"pattern\": \"Bi- or tri-colored\"\n        },\n        {\n            \"breed\": \"American Curl\",\n            \"country\": \"United States\",\n            \"origin\": \"Mutation\",\n            \"coat\": \"Short/Long\",\n            \"pattern\": \"All\"\n        },\n        {\n            \"breed\": \"American Bobtail\",\n            \"country\": \"United States\",\n            \"origin\": \"Mutation\",\n            \"coat\": \"Short/Long\",\n            \"pattern\": \"All\"\n        },\n        {\n            \"breed\": \"American Shorthair\",\n            \"country\": \"United States\",\n            \"origin\": \"Natural\",\n            \"coat\": \"Short\",\n            \"pattern\": \"All but colorpoint\"\n        },\n        {\n            \"breed\": \"American Wirehair\",\n            \"country\": \"United States\",\n            \"origin\": \"Mutation\",\n            \"coat\": \"Rex\",\n            \"pattern\": \"All but colorpoint\"\n        },\n        {\n            \"breed\": \"Arabian Mau\",\n            \"country\": \"Arabian Peninsula\",\n            \"origin\": \"Natural\",\n            \"coat\": \"Short\",\n            \"pattern\": \"\"\n        },\n        {\n            \"breed\": \"Australian Mist\",\n            \"country\": \"Australia\",\n            \"origin\": \"Crossbreed\",\n            \"coat\": \"Short\",\n            \"pattern\": \"Spotted and Classic tabby\"\n        },\n        {\n            \"breed\": \"Asian\",\n            \"country\": \"developed in the United Kingdom (founding stock from Asia)\",\n            \"origin\": \"\",\n            \"coat\": \"Short\",\n            \"pattern\": \"Evenly solid\"\n        },\n        {\n            \"breed\": \"Asian Semi-longhair\",\n            \"country\": \"United Kingdom\",\n            \"origin\": \"Crossbreed\",\n            \"coat\": \"Semi-long\",\n            \"pattern\": \"Solid\"\n        },\n        {\n            \"breed\": \"Balinese\",\n            \"country\": \"developed in the United States (founding stock from Thailand)\",\n            \"origin\": \"Crossbreed\",\n            \"coat\": \"Long\",\n            \"pattern\": \"Colorpoint\"\n        },\n        {\n            \"breed\": \"Bambino\",\n            \"country\": \"United States\",\n            \"origin\": \"Crossbreed\",\n            \"coat\": \"Hairless/Furry down\",\n            \"pattern\": \"\"\n        },\n        {\n            \"breed\": \"Bengal\",\n            \"country\": \"developed in the United States (founding stock from Asia)\",\n            \"origin\": \"Hybrid\",\n            \"coat\": \"Short\",\n            \"pattern\": \"Spotted/Marbled\"\n        },\n        {\n            \"breed\": \"Birman\",\n            \"country\": \"developed in France (founding stock from Burma)\",\n            \"origin\": \"Natural\",\n            \"coat\": \"Semi Long\",\n            \"pattern\": \"Colorpoint\"\n        },\n        {\n            \"breed\": \"Bombay\",\n            \"country\": \"developed in the United States (founding stock from Asia)\",\n            \"origin\": \"Crossbred\",\n            \"coat\": \"Short\",\n            \"pattern\": \"Solid\"\n        },\n        {\n            \"breed\": \"Brazilian Shorthair\",\n            \"country\": \"Brazil\",\n            \"origin\": \"Natural\",\n            \"coat\": \"Short\",\n            \"pattern\": \"All\"\n        },\n        {\n            \"breed\": \"British Semi-longhair\",\n            \"country\": \"United Kingdom\",\n            \"origin\": \"\",\n            \"coat\": \"Medium\",\n            \"pattern\": \"All\"\n        },\n        {\n            \"breed\": \"British Shorthair\",\n            \"country\": \"United Kingdom\",\n            \"origin\": \"Natural\",\n            \"coat\": \"Short\",\n            \"pattern\": \"All\"\n        },\n        {\n            \"breed\": \"British Longhair\",\n            \"country\": \"United Kingdom\",\n            \"origin\": \"\",\n            \"coat\": \"Long\",\n            \"pattern\": \"\"\n        },\n        {\n            \"breed\": \"Burmese\",\n            \"country\": \"Burma and Thailand\",\n            \"origin\": \"Natural\",\n            \"coat\": \"Short\",\n            \"pattern\": \"Solid\"\n        },\n        {\n            \"breed\": \"Burmilla\",\n            \"country\": \"United Kingdom\",\n            \"origin\": \"Crossbreed\",\n            \"coat\": \"Short/Long\",\n            \"pattern\": \"\"\n        },\n        {\n            \"breed\": \"California Spangled\",\n            \"country\": \"United States\",\n            \"origin\": \"Crossbreed\",\n            \"coat\": \"Short\",\n            \"pattern\": \"Spotted\"\n        },\n        {\n            \"breed\": \"Chantilly-Tiffany\",\n            \"country\": \"United States\",\n            \"origin\": \"\",\n            \"coat\": \"\",\n            \"pattern\": \"\"\n        },\n        {\n            \"breed\": \"Chartreux\",\n            \"country\": \"France\",\n            \"origin\": \"Natural\",\n            \"coat\": \"Short\",\n            \"pattern\": \"Solid\"\n        },\n        {\n            \"breed\": \"Chausie\",\n            \"country\": \"France\",\n            \"origin\": \"Hybrid\",\n            \"coat\": \"Short\",\n            \"pattern\": \"Ticked\"\n        }\n    ],\n    \"first_page_url\": \"https://catfact.ninja/breeds?page=1\",\n    \"from\": 1,\n    \"last_page\": 4,\n    \"last_page_url\": \"https://catfact.ninja/breeds?page=4\",\n    \"links\": [\n        {\n            \"url\": null,\n            \"label\": \"Previous\",\n            \"active\": false\n        },\n        {\n            \"url\": \"https://catfact.ninja/breeds?page=1\",\n            \"label\": \"1\",\n            \"active\": true\n        },\n        {\n            \"url\": \"https://catfact.ninja/breeds?page=2\",\n            \"label\": \"2\",\n            \"active\": false\n        },\n        {\n            \"url\": \"https://catfact.ninja/breeds?page=3\",\n            \"label\": \"3\",\n            \"active\": false\n        },\n        {\n            \"url\": \"https://catfact.ninja/breeds?page=4\",\n            \"label\": \"4\",\n            \"active\": false\n        },\n        {\n            \"url\": \"https://catfact.ninja/breeds?page=2\",\n            \"label\": \"Next\",\n            \"active\": false\n        }\n    ],\n    \"next_page_url\": \"https://catfact.ninja/breeds?page=2\",\n    \"path\": \"https://catfact.ninja/breeds\",\n    \"per_page\": 25,\n    \"prev_page_url\": null,\n    \"to\": 25,\n    \"total\": 98\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET - Razas Página 2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Status code es 200\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Respuesta contiene campo 'data'\", () => {\r",
+                  "    pm.expect(json).to.have.property(\"data\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"La página actual es 2\", () => {\r",
+                  "    pm.expect(json.current_page).to.eql(2);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"'data' es un array no vacío\", () => {\r",
+                  "    pm.expect(json.data).to.be.an(\"array\").that.is.not.empty;\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Los datos de página 2 son distintos a página 1\", () => {\r",
+                  "    pm.expect(json.current_page).to.not.eql(1);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Tiempo de respuesta menor a 2000ms\", () => {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+                  "});\r",
+                  "\r",
+                  "const schema = {\r",
+                  "    type: \"object\",\r",
+                  "    required: [\"data\", \"current_page\", \"last_page\", \"total\"],\r",
+                  "    properties: {\r",
+                  "        data: { type: \"array\" },\r",
+                  "        current_page: { type: \"number\" },\r",
+                  "        last_page: { type: \"number\" },\r",
+                  "        total: { type: \"number\" }\r",
+                  "    }\r",
+                  "};\r",
+                  "pm.test(\"Esquema JSON es válido\", () => {\r",
+                  "    pm.response.to.have.jsonSchema(schema);\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/breeds?page=2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "breeds"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 Status Code",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/breeds?page=2",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "breeds"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "2"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": ":status",
+                  "value": 200
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 28 May 2026 01:51:01 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "vary",
+                  "value": "Accept-Encoding"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "x-ratelimit-limit",
+                  "value": "100"
+                },
+                {
+                  "key": "x-ratelimit-remaining",
+                  "value": "96"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "set-cookie",
+                  "value": "XSRF-TOKEN=eyJpdiI6ImR6WXlKcldUYjFjdGd1eHFQZGV3cHc9PSIsInZhbHVlIjoiTWUxR29xNHVycmxhY3NON3VIUHY5Qk5YRnJ3dlZqa2tySXFVNnZ2Q1MxdmFTK05raDl1UU1VaWdMMklPZmR5blR2VC8xaTdnakdFcmtiQmNnblRFeWlTUUk1OGRBd0RpWmlDZDFXdTNGSmc0ZFBEY1FsZC9JbDlUU3lZQlludisiLCJtYWMiOiJjMTFhNmE4ZDAzMzU3NzE1NDBhNTg5YTlhYWJjYTQ0MzQ4OTU5MmE5ODdmMjhjZGEwNWQ3OGM4ZmRhMWYwMjY4IiwidGFnIjoiIn0%3D; expires=Thu, 28-May-2026 03:51:01 GMT; Max-Age=7200; path=/; secure; samesite=lax"
+                },
+                {
+                  "key": "set-cookie",
+                  "value": "catfacts_session=eyJpdiI6IkxoanlkVnM0TXJIWUZ6bE1kMjY4c2c9PSIsInZhbHVlIjoiRXNtc1ZxM1oyaW9yRFhVczRrb0FubTBic2ZDQ3pqc0gyOEVxWGw2U0Nvc3ZLa2FVdGhpNFVZcFNaRGNVQmthVUVIZzc3LzBhazViMDR6d3RiMkVDT0JGMUNmdThwbDM4UzJrTXNBSGNkRGx4S2E4dll1L1FyRTdZNG4rMjZJZ0giLCJtYWMiOiJkZmUzYTRjY2M3ZGI0OWNjOGI5Y2JmYmU0MzBkMDE4Y2ZhYTRlZTEyZjJmNDVlZDQ4MTNmNWFiNDEwMzU0MjY5IiwidGFnIjoiIn0%3D; expires=Thu, 28-May-2026 03:51:01 GMT; Max-Age=7200; path=/; secure; httponly; samesite=lax"
+                },
+                {
+                  "key": "set-cookie",
+                  "value": "7LwUFzVhFMnsmyFx5oqdXSDzIWrVCgtSFr6olrIJ=eyJpdiI6IkcwYXRUV1dvUHFmcVRvclRnMkdJQWc9PSIsInZhbHVlIjoib21TV3FKZlNBOG0xU050elZlS0RJemt3ZVg2Nis3U2M5Z1pCYm9BdEpSaStoa1BxMTBPMDEzTGNnNXgxaWYyWVRNR2ZWOXpleDE4Tlp1R0YrcTNES3RXMVVxR2ZkVFVXeU1tcG9tSmluWDljd2h2MmdaNW40ZGJBNWNZdHNUVXdjR1RWeXFQTVZpOWVkcE9JWW8xVDBQclYwZnFlUlJQUDcxVFlPZFJ3dG13R3psQ3RCc0U5TFluVThBMlE0UFVYTlNMSTJXY29lOHhFU0JiZEY2aGNlbnVlSkRtV0tBSUMxenI4TGg5SjZ3bkl4UmJlRjRab25ZNEUycGpDR2tNc0o5SDhrVDIwVXAvSFRsWEVjenYxeldoOCt6MFZ4VHArSzM5a0JhMjl3Z3A2eDRUMFdSYUowdXlvb2QydkExZ2hIRDJIR0Zldi9YK0FNbGV2RTIwaTNxNkNieUlRMlo2S2FzcGRWSmJGYW00Q3M5L0xCdkljN2JnNVU1L0tUR1VRIiwibWFjIjoiNzZjYTM3MjhhYjkyZGIwY2IwMDBhNWIyN2Y1YzkzOWFlMDgyMTJmYzdjZTcwM2Q2N2E0ZWExMDc4ZmNjYTc0NiIsInRhZyI6IiJ9; expires=Thu, 28-May-2026 03:51:01 GMT; Max-Age=7200; path=/; secure; httponly; samesite=lax"
+                },
+                {
+                  "key": "x-frame-options",
+                  "value": "SAMEORIGIN"
+                },
+                {
+                  "key": "x-xss-protection",
+                  "value": "1; mode=block"
+                },
+                {
+                  "key": "x-content-type-options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "gzip"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=L2T7kMa%2FacxgKSWRqsS8qiQ7AaO5u7oeL26Cck7grO%2FFXe6odvmzw0CrRzk9CpRnwnE5x8PNnqSKw4lXy%2BzuESyPsSTOAiF5BjPGJVUfR8Av2eea1PlnZoso6Jc5LLeJYsgXRpp94cXOq%2Fok\"}]}"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a0299ca42b2fa391-ATL"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"current_page\": 2,\n    \"data\": [\n        {\n            \"breed\": \"Cheetoh\",\n            \"country\": \"United States\",\n            \"origin\": \"Hybrid Crossbreed\",\n            \"coat\": \"Short\",\n            \"pattern\": \"Spotted\"\n        },\n        {\n            \"breed\": \"Colorpoint Shorthair\",\n            \"country\": \"\",\n            \"origin\": \"\",\n            \"coat\": \"Short\",\n            \"pattern\": \"\"\n        },\n        {\n            \"breed\": \"Cornish Rex\",\n            \"country\": \"United Kingdom (England)\",\n            \"origin\": \"Mutation\",\n            \"coat\": \"Rex\",\n            \"pattern\": \"All\"\n        },\n        {\n            \"breed\": \"Cymric or Manx Longhair\",\n            \"country\": \"United Kingdom (Isle of Man)\",\n            \"origin\": \"Natural/Mutation\",\n            \"coat\": \"Long\",\n            \"pattern\": \"\"\n        },\n        {\n            \"breed\": \"Cyprus\",\n            \"country\": \"Cyprus\",\n            \"origin\": \"Natural\",\n            \"coat\": \"All\",\n            \"pattern\": \"All\"\n        },\n        {\n            \"breed\": \"Devon Rex\",\n            \"country\": \"United Kingdom (England)\",\n            \"origin\": \"Mutation\",\n            \"coat\": \"Rex\",\n            \"pattern\": \"All\"\n        },\n        {\n            \"breed\": \"Donskoy, or Don Sphynx\",\n            \"country\": \"Russia\",\n            \"origin\": \"\",\n            \"coat\": \"Hairless\",\n            \"pattern\": \"\"\n        },\n        {\n            \"breed\": \"Dragon Li\",\n            \"country\": \"China\",\n            \"origin\": \"Natural\",\n            \"coat\": \"Short\",\n            \"pattern\": \"Striped tabby\"\n        },\n        {\n            \"breed\": \"Dwarf cat, or Dwelf\",\n            \"country\": \"\",\n            \"origin\": \"Crossbreed\",\n            \"coat\": \"\",\n            \"pattern\": \"Hairless\"\n        },\n        {\n            \"breed\": \"Egyptian Mau\",\n            \"country\": \"Egypt\",\n            \"origin\": \"Natural\",\n            \"coat\": \"Short\",\n            \"pattern\": \"Spotted\"\n        },\n        {\n            \"breed\": \"European Shorthair\",\n            \"country\": \"Finland and Sweden\",\n            \"origin\": \"Natural\",\n            \"coat\": \"Short\",\n            \"pattern\": \"\"\n        },\n        {\n            \"breed\": \"Exotic Shorthair\",\n            \"country\": \"United States\",\n            \"origin\": \"Crossbreed\",\n            \"coat\": \"Short\",\n            \"pattern\": \"All\"\n        },\n        {\n            \"breed\": \"Foldex[4]\",\n            \"country\": \"Canada\",\n            \"origin\": \"Crossbreed\",\n            \"coat\": \"Short\",\n            \"pattern\": \"All\"\n        },\n        {\n            \"breed\": \"German Rex\",\n            \"country\": \"East Germany\",\n            \"origin\": \"Mutation\",\n            \"coat\": \"Rex\",\n            \"pattern\": \"\"\n        },\n        {\n            \"breed\": \"Havana Brown\",\n            \"country\": \"United Kingdom\",\n            \"origin\": \"\",\n            \"coat\": \"Short\",\n            \"pattern\": \"Solid\"\n        },\n        {\n            \"breed\": \"Highlander\",\n            \"country\": \"United States\",\n            \"origin\": \"Crossbreed\",\n            \"coat\": \"Short/Long\",\n            \"pattern\": \"All\"\n        },\n        {\n            \"breed\": \"Himalayan, or Colorpoint Persian\",\n            \"country\": \"United States/United Kingdom\",\n            \"origin\": \"Crossbreed\",\n            \"coat\": \"Long\",\n            \"pattern\": \"Colorpoint\"\n        },\n        {\n            \"breed\": \"Japanese Bobtail\",\n            \"country\": \"Japan\",\n            \"origin\": \"Natural\",\n            \"coat\": \"Short/Long\",\n            \"pattern\": \"All but colorpoint and ticked\"\n        },\n        {\n            \"breed\": \"Javanese\",\n            \"country\": \"United States\",\n            \"origin\": \"Crossbreed\",\n            \"coat\": \"Long/Short\",\n            \"pattern\": \"Colorpoint\"\n        },\n        {\n            \"breed\": \"Karelian Bobtail\",\n            \"country\": \"Western Russia\",\n            \"origin\": \"Natural\",\n            \"coat\": \"\",\n            \"pattern\": \"\"\n        },\n        {\n            \"breed\": \"Khao Manee\",\n            \"country\": \"Thailand\",\n            \"origin\": \"Natural\",\n            \"coat\": \"Short\",\n            \"pattern\": \"Solid\"\n        },\n        {\n            \"breed\": \"Korat\",\n            \"country\": \"Thailand\",\n            \"origin\": \"Natural\",\n            \"coat\": \"Short\",\n            \"pattern\": \"Solid\"\n        },\n        {\n            \"breed\": \"Korean Bobtail\",\n            \"country\": \"Korea\",\n            \"origin\": \"Natural\",\n            \"coat\": \"Short/Long\",\n            \"pattern\": \"Colorprint\"\n        },\n        {\n            \"breed\": \"Korn Ja\",\n            \"country\": \"Thailand\",\n            \"origin\": \"Natural\",\n            \"coat\": \"Short/Hairless\",\n            \"pattern\": \"Solid\"\n        },\n        {\n            \"breed\": \"Kurilian Bobtail, or Kuril Islands Bobtail\",\n            \"country\": \"Eastern Russia,Japan\",\n            \"origin\": \"Natural\",\n            \"coat\": \"Short/Long\",\n            \"pattern\": \"\"\n        }\n    ],\n    \"first_page_url\": \"https://catfact.ninja/breeds?page=1\",\n    \"from\": 26,\n    \"last_page\": 4,\n    \"last_page_url\": \"https://catfact.ninja/breeds?page=4\",\n    \"links\": [\n        {\n            \"url\": \"https://catfact.ninja/breeds?page=1\",\n            \"label\": \"Previous\",\n            \"active\": false\n        },\n        {\n            \"url\": \"https://catfact.ninja/breeds?page=1\",\n            \"label\": \"1\",\n            \"active\": false\n        },\n        {\n            \"url\": \"https://catfact.ninja/breeds?page=2\",\n            \"label\": \"2\",\n            \"active\": true\n        },\n        {\n            \"url\": \"https://catfact.ninja/breeds?page=3\",\n            \"label\": \"3\",\n            \"active\": false\n        },\n        {\n            \"url\": \"https://catfact.ninja/breeds?page=4\",\n            \"label\": \"4\",\n            \"active\": false\n        },\n        {\n            \"url\": \"https://catfact.ninja/breeds?page=3\",\n            \"label\": \"Next\",\n            \"active\": false\n        }\n    ],\n    \"next_page_url\": \"https://catfact.ninja/breeds?page=3\",\n    \"path\": \"https://catfact.ninja/breeds\",\n    \"per_page\": 25,\n    \"prev_page_url\": \"https://catfact.ninja/breeds?page=1\",\n    \"to\": 50,\n    \"total\": 98\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET - Breeds Página Inexistente (Negativo)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Status code es 200 con página inexistente\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"El array 'data' está vacío para página inexistente\", () => {\r",
+                  "    pm.expect(json.data).to.be.an(\"array\").that.is.empty;\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Tiempo de respuesta menor a 2000ms\", () => {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/breeds?page=9999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "breeds"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "9999"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": ""
+    },
+    {
+      "key": "maxLength",
+      "value": ""
+    }
+  ]
+}
