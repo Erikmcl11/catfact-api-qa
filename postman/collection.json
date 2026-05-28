@@ -874,11 +874,11 @@
   "variable": [
     {
       "key": "baseUrl",
-      "value": ""
+      "value": "https://catfact.ninja"
     },
     {
       "key": "maxLength",
-      "value": ""
+      "value": "50"
     }
   ]
 }
